@@ -4,3 +4,4 @@
 OutputFile/Output_Entries.xml
 OutputFile/Python_Output_Entries.xml
 __pycache__/
+.pytest_cache/

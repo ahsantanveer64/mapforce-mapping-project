@@ -12,5 +12,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run Python reference and compare with expected output
+      - name: Install pytest
+        run: pip install pytest
+      - name: Unit tests
+        run: python -m pytest python_reference -v
+      - name: Compare full output with expected file
         run: python python_reference/transform.py

@@ -38,23 +38,27 @@ Mapping/Mapping.mfd                     MapForce mapping with all 12 UDFs and co
 InputFile/Input_Entries.xml             input data
 OutputFile/Expected_Output_Entries.xml  expected result
 Schemas/Entries/Entries.xsd             XML schema for input and output
-python_reference/transform.py           Python reference implementation and check
+python_reference/transform.py           Python reference: one function per MapForce UDF
+python_reference/test_transform.py      unit tests, including edge cases
 docs/approach-notes.md                  how each function was built
 docs/edi-fundamentals.md                XSD, EDIFACT ORDERS, invoice content, reading function chains
-.github/workflows/verify.yml            runs the Python check on every push
+.github/workflows/verify.yml            runs the tests and the output check on every push
 ```
 
 ## How to run
 
 **MapForce:** open `Mapping/Mapping.mfd` and click **Output**. The relative paths to input, output and schema are already set.
 
-**Python check (no MapForce needed):**
+**Python reference (no MapForce needed):**
 
 ```bash
-python python_reference/transform.py
+python python_reference/transform.py      # full mapping, compared with the expected output
+python -m pytest python_reference         # unit tests
 ```
 
-It applies the same 12 rules, writes `OutputFile/Python_Output_Entries.xml` and prints OK or FAIL per entry. Exit code 0 means everything matches.
+`transform.py` mirrors the MapForce mapping: one function per user-defined function, and a routing table (`RULES`) that sends each key to its function, like the key filter at the start of each UDF. It writes `OutputFile/Python_Output_Entries.xml` and prints OK or FAIL per entry, with exit code 0 when all entries match.
+
+`test_transform.py` has 28 tests: each transformation on the task data, plus edge cases the input file does not contain, such as `00042`, `(12)`, an invalid date (`31.02.2023`), German umlauts in the uppercase count, and duplicate values in the sort. GitHub Actions runs both on every push.
 
 ## Techniques used
 
