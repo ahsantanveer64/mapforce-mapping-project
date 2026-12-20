@@ -2,7 +2,7 @@
 
 ![Verify transformations](https://github.com/ahsantanveer64/mapforce-mapping-project/actions/workflows/verify.yml/badge.svg)
 
-An XML to XML mapping in **Altova MapForce** that applies 12 different transformations to one input file. Each transformation is its own **user-defined function (UDF)**: string handling, aggregation, date formatting, regex filtering, sorting and recursion. A Python reference implementation checks the result automatically on every push.
+An XML to XML mapping in **Altova MapForce** that applies 12 different transformations to one input file. Each transformation is its own **user-defined function (UDF)**: string handling, aggregation, date formatting, regex filtering, sorting and recursion. The output is checked automatically against the expected result on every push.
 
 Built as a take-home assessment for an EDI mapping role, in MapForce Enterprise 2026 r2.
 
@@ -49,16 +49,7 @@ docs/edi-fundamentals.md                XSD, EDIFACT ORDERS, invoice content, re
 
 **MapForce:** open `Mapping/Mapping.mfd` and click **Output**. The relative paths to input, output and schema are already set.
 
-**Python reference (no MapForce needed):**
-
-```bash
-python python_reference/transform.py      # full mapping, compared with the expected output
-python -m pytest python_reference         # unit tests
-```
-
-`transform.py` mirrors the MapForce mapping: one function per user-defined function, and a routing table (`RULES`) that sends each key to its function, like the key filter at the start of each UDF. It writes `OutputFile/Python_Output_Entries.xml` and prints OK or FAIL per entry, with exit code 0 when all entries match.
-
-`test_transform.py` has 28 tests: each transformation on the task data, plus edge cases the input file does not contain, such as `00042`, `(12)`, an invalid date (`31.02.2023`), German umlauts in the uppercase count, and duplicate values in the sort. GitHub Actions runs both on every push.
+To check the result without MapForce, see [Automated verification](#automated-verification) below.
 
 ## Techniques used
 
@@ -80,7 +71,20 @@ Reviewing the mapping afterwards, three functions solve the given data correctly
 | SortNumericValues | Uses the built-in Sort component. A recursive sort was built first but crashed MapForce three times, so the stable built-in option was chosen. | Fine for production. A recursive version would only be worth it to show recursion |
 | FormatDate | Three substrings and a concat work, but depend on the exact input layout. | `parse-date()` and `format-date()` with explicit patterns |
 
-The Python reference already includes the first two fixes, so it handles `00042` and `(12)` correctly.
+The Python reference (see Automated verification) already includes the first two fixes, so it handles `00042` and `(12)` correctly.
+
+## Automated verification
+
+The mapping is the main work. To make the result checkable by anyone without a MapForce licence, a small Python script applies the same rules and compares its output with the expected file. It doubles as a regression test.
+
+```bash
+python python_reference/transform.py      # full mapping, compared with the expected output
+python -m pytest python_reference         # unit tests
+```
+
+`transform.py` mirrors the MapForce mapping: one function per user-defined function, and a routing table (`RULES`) that sends each key to its function, like the key filter at the start of each UDF. It writes `OutputFile/Python_Output_Entries.xml` and prints OK or FAIL per entry, with exit code 0 when all entries match.
+
+`test_transform.py` has 28 tests: each transformation on the task data, plus edge cases the input file does not contain, such as `00042`, `(12)`, an invalid date (`31.02.2023`), German umlauts in the uppercase count, and duplicate values in the sort. GitHub Actions runs both on every push.
 
 ## Related
 
