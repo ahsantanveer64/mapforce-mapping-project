@@ -29,6 +29,8 @@ Built as a take-home assessment for an EDI mapping role, in MapForce Enterprise 
 
 All 12 outputs match `OutputFile/Expected_Output_Entries.xml` exactly.
 
+**[Function diagrams](docs/function-diagrams.md):** a flow diagram for each function, showing how the data moves through the MapForce components.
+
 The full reasoning for each function, including wrong turns and how they were found, is in **[docs/approach-notes.md](docs/approach-notes.md)**. The same notes sit as comments next to each function inside the mapping.
 
 ## Repository structure
@@ -41,6 +43,7 @@ Schemas/Entries/Entries.xsd             XML schema for input and output
 python_reference/transform.py           Python reference: one function per MapForce UDF
 python_reference/test_transform.py      unit tests, including edge cases
 docs/approach-notes.md                  how each function was built
+docs/function-diagrams.md               flow diagram for each function
 docs/edi-fundamentals.md                XSD, EDIFACT ORDERS, invoice content, reading function chains
 .github/workflows/verify.yml            runs the tests and the output check on every push
 ```
