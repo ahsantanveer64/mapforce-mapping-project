@@ -34,7 +34,7 @@ C = {
     "fn_head": "#d6e9e8", "fn_border": "#0d5c63", "doc_head": "#dbe6f4", "doc_border": "#3b6ea5",
     "const": "#f6f4ee", "const_border": "#8a92a3", "udf_head": "#e9e1f5", "udf_border": "#6b4fa0",
     "param_head": "#fff1d6", "param_border": "#a36a00", "note": "#fffbe6", "note_border": "#d9c26a",
-    "edge": "#2f6f8f", "text": "#141a26", "muted": "#5b6b75",
+    "edge": "#1f6f8b", "text": "#141a26", "muted": "#5b6b75",
 }
 
 
@@ -66,12 +66,12 @@ class Canvas:
     def box(self, x, y, w, h, head, border, title, title_bold=True):
         self.grow(x, y, x + w, y + h)
         self.parts.append(
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#fff" stroke="{border}" stroke-width="1"/>'
-            f'<rect x="{x}" y="{y}" width="{w}" height="{TITLE}" rx="3" fill="{head}" stroke="{border}" stroke-width="1"/>'
-            f'<text x="{x + 6}" y="{y + 13.5}" font-size="11" font-weight="{600 if title_bold else 400}" fill="{C["text"]}">{esc(title)}</text>')
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="5" fill="#fff" stroke="{border}" stroke-width="1.2" filter="url(#sh)"/>'
+            f'<path d="M{x} {y + TITLE} V{y + 5} a5 5 0 0 1 5 -5 H{x + w - 5} a5 5 0 0 1 5 5 V{y + TITLE} Z" fill="{head}" stroke="{border}" stroke-width="1.2"/>'
+            f'<text x="{x + 7}" y="{y + 13.5}" font-size="11.5" font-weight="{600 if title_bold else 400}" fill="{C["text"]}">{esc(title)}</text>')
 
     def port(self, key, x, y, side, label=None, label_inside=True):
-        self.parts.append(f'<rect x="{x - 3}" y="{y - 3}" width="6" height="6" fill="#fff" stroke="{C["fn_border"]}" stroke-width="1"/>')
+        self.parts.append(f'<circle cx="{x}" cy="{y}" r="3.2" fill="#fff" stroke="{C["edge"]}" stroke-width="1.3" class="pm"/>')
         if label:
             if side == "in":
                 self.parts.append(f'<text x="{x + 7}" y="{y + 3.5}" font-size="10" fill="{C["muted"]}">{esc(label)}</text>')
@@ -96,7 +96,9 @@ def draw_component(cv, c, udf_params):
     w, h = x2 - x, y2 - y
     name, kind, lib = c.get("name"), c.get("kind"), c.get("library")
 
-    if kind == "35":  # comment
+    if kind == "35":  # comment (not drawn)
+        return
+    if False:
         txt = (c.findtext("data/comment/text") or "").replace("\r", "")
         # join soft line breaks: a new paragraph starts after a blank line or after a line ending in . or :
         paras, cur = [], []
@@ -242,7 +244,29 @@ def draw_component(cv, c, udf_params):
 def render(fn, title):
     cv = Canvas()
     children = fn.findall("structure/children/component")
+    consts = [c for c in children if c.get("kind") == "2"]
     for c in children:
+        if c.get("kind") != "2":
+            draw_component(cv, c, None)
+    # constants: if a constant only feeds one input that lies to its left or under it
+    # (MapForce stacks small constants on top of the function), draw it as a tag
+    # directly left of that input so the line runs forward.
+    out_edges = {}
+    for e in fn.findall("connections/edge"):
+        out_edges.setdefault(e.get("from"), []).append(e.get("to"))
+    for c in consts:
+        dp = c.find("targets/datapoint")
+        key = dp.get("key") if dp is not None else None
+        tos = [cv.ports.get(t) for t in out_edges.get(key, []) if cv.ports.get(t)]
+        v = view(c)
+        k = c.find("data/constant")
+        label = '"' + ((k.get("value") or "") if k is not None else "") + '"'
+        w = max(v[2] - v[0], text_w(label) + 22)
+        if len(tos) == 1 and tos[0][0] < v[0] + w + 30:
+            tx, ty, _ = tos[0]
+            nx, ny = tx - w - 34, ty - 9
+            c.find("view").set("ltx", str(nx)); c.find("view").set("lty", str(ny))
+            c.find("view").set("rbx", str(nx + w)); c.find("view").set("rby", str(ny + 18))
         draw_component(cv, c, None)
     edges = []
     missing = 0
@@ -253,16 +277,17 @@ def render(fn, title):
             continue
         (x1, y1, _), (x2, y2, _) = a, b
         dx = max(40, abs(x2 - x1) * 0.45)
-        edges.append(f'<path d="M{x1} {y1} C{x1 + dx} {y1} {x2 - dx} {y2} {x2} {y2}" fill="none" stroke="{C["edge"]}" stroke-width="1.3"/>')
+        edges.append(f'<path d="M{x1} {y1} C{x1 + dx} {y1} {x2 - dx} {y2} {x2} {y2}" fill="none" stroke="{C["edge"]}" stroke-width="1.4" stroke-opacity="0.85"/>')
     pad = 20
     x0, y0 = cv.minx - pad, cv.miny - pad - 26
     W, H = cv.maxx - cv.minx + 2 * pad, cv.maxy - cv.miny + 2 * pad + 26
     head = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} {y0} {W} {H}" width="{W}" height="{H}" '
             f'font-family="Segoe UI, Helvetica, Arial, sans-serif">'
+            f'<defs><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0d2b33" flood-opacity="0.12"/></filter></defs>'
             f'<rect x="{x0}" y="{y0}" width="{W}" height="{H}" fill="#ffffff"/>'
             f'<text x="{x0 + pad}" y="{y0 + 22}" font-size="15" font-weight="600" fill="{C["text"]}">{esc(title)}</text>')
     # edges under boxes? MapForce draws lines over; draw boxes first, then edges, then ports again on top
-    port_marks = [p for p in cv.parts if p.startswith('<rect x=') and 'width="6" height="6"' in p]
+    port_marks = [p for p in cv.parts if 'class="pm"' in p]
     return head + "".join(cv.notes) + "".join(cv.parts) + "".join(edges) + "".join(port_marks) + "</svg>", len(edges), missing
 
 

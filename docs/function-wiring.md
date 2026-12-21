@@ -1,10 +1,10 @@
 # Function wiring
 
-The wiring of every function, drawn directly from `Mapping/Mapping.mfd`: each component at its saved position, with all its input and output ports and every connection (206 of 206). The yellow boxes are the comments saved inside the mapping.
+The wiring of every function, drawn directly from `Mapping/Mapping.mfd`: each component at its saved position, with all its input and output ports and every connection (206 of 206).
 
 How to read them: data flows from left to right. Blue boxes are the input and output structures, green boxes are MapForce functions and filters, purple boxes are calls to other user-defined functions, grey boxes are constants.
 
-The drawings are generated with [`tools/render_mfd.py`](../tools/render_mfd.py), which reads the component positions, ports and connections from the .mfd file. They show the real structure of the mapping; the visual style is simplified compared with MapForce itself.
+The drawings are generated with [`tools/render_mfd.py`](../tools/render_mfd.py), which reads the component positions, ports and connections from the .mfd file. They show the real structure of the mapping; the visual style is simplified compared with MapForce itself. Small constants are drawn as tags directly in front of the input they feed, and the approach notes stored as comments in the mapping are left out here; they are in [approach-notes.md](approach-notes.md).
 
 Contents: [Main mapping](#main-mapping) · [0. SubString](#0-substring) · [1. CountValues](#1-countvalues) · [2. Splitting](#2-splitting) · [3. CountAllUppercaseCharacters](#3-countalluppercasecharacters) · [4. DuplicateEntry](#4-duplicateentry) · [5. FormatDate](#5-formatdate) · [6. Sum](#6-sum) · [7. RemoveLeadingZeros](#7-removeleadingzeros) · [8. Pattern](#8-pattern) · [9. SortNumericValues](#9-sortnumericvalues) · [10. Endboss_Test_1](#10-endboss_test_1) · [11. Endboss_Test_2](#11-endboss_test_2) · [Helper: ProcessChar (used by Endboss)](#helper-processchar-used-by-endboss) · [Helper: Expand (recursive, used by ProcessChar)](#helper-expand-recursive-used-by-processchar)
 
