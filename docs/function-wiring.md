@@ -10,60 +10,60 @@ Contents: [Main mapping](#main-mapping) · [0. SubString](#0-substring) · [1. C
 
 ## Main mapping
 
-![Main mapping wiring](wiring/main-mapping.svg)
+![Main mapping wiring](wiring-diagrams/main-mapping.svg)
 
 ## 0. SubString
 
-![0. SubString wiring](wiring/SubString.svg)
+![0. SubString wiring](wiring-diagrams/SubString.svg)
 
 ## 1. CountValues
 
-![1. CountValues wiring](wiring/CountValues.svg)
+![1. CountValues wiring](wiring-diagrams/CountValues.svg)
 
 ## 2. Splitting
 
-![2. Splitting wiring](wiring/Splitting.svg)
+![2. Splitting wiring](wiring-diagrams/Splitting.svg)
 
 ## 3. CountAllUppercaseCharacters
 
-![3. CountAllUppercaseCharacters wiring](wiring/CountAllUppercaseCharacters.svg)
+![3. CountAllUppercaseCharacters wiring](wiring-diagrams/CountAllUppercaseCharacters.svg)
 
 ## 4. DuplicateEntry
 
-![4. DuplicateEntry wiring](wiring/DuplicateEntry.svg)
+![4. DuplicateEntry wiring](wiring-diagrams/DuplicateEntry.svg)
 
 ## 5. FormatDate
 
-![5. FormatDate wiring](wiring/FormatDate_Level_3.svg)
+![5. FormatDate wiring](wiring-diagrams/FormatDate_Level_3.svg)
 
 ## 6. Sum
 
-![6. Sum wiring](wiring/Sum.svg)
+![6. Sum wiring](wiring-diagrams/Sum.svg)
 
 ## 7. RemoveLeadingZeros
 
-![7. RemoveLeadingZeros wiring](wiring/RemoveLeadingZeros_Level_3.svg)
+![7. RemoveLeadingZeros wiring](wiring-diagrams/RemoveLeadingZeros_Level_3.svg)
 
 ## 8. Pattern
 
-![8. Pattern wiring](wiring/Pattern_Level_3.svg)
+![8. Pattern wiring](wiring-diagrams/Pattern_Level_3.svg)
 
 ## 9. SortNumericValues
 
-![9. SortNumericValues wiring](wiring/SortNumericValues.svg)
+![9. SortNumericValues wiring](wiring-diagrams/SortNumericValues.svg)
 
 ## 10. Endboss_Test_1
 
-![10. Endboss_Test_1 wiring](wiring/Endboss_Test_1.svg)
+![10. Endboss_Test_1 wiring](wiring-diagrams/Endboss_Test_1.svg)
 
 ## 11. Endboss_Test_2
 
-![11. Endboss_Test_2 wiring](wiring/Endboss_Test_2.svg)
+![11. Endboss_Test_2 wiring](wiring-diagrams/Endboss_Test_2.svg)
 
 ## Helper: ProcessChar (used by Endboss)
 
-![Helper: ProcessChar (used by Endboss) wiring](wiring/ProcessChar.svg)
+![Helper: ProcessChar (used by Endboss) wiring](wiring-diagrams/ProcessChar.svg)
 
 ## Helper: Expand (recursive, used by ProcessChar)
 
-![Helper: Expand (recursive, used by ProcessChar) wiring](wiring/Expand.svg)
+![Helper: Expand (recursive, used by ProcessChar) wiring](wiring-diagrams/Expand.svg)

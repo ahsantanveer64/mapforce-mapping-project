@@ -44,7 +44,7 @@ python_reference/transform.py           Python reference: one function per MapFo
 python_reference/test_transform.py      unit tests, including edge cases
 docs/approach-notes.md                  how each function was built
 docs/function-wiring.md                 wiring of every function, drawn from the .mfd
-docs/wiring/                            the wiring drawings (SVG)
+docs/wiring-diagrams/                   the wiring drawings (SVG)
 tools/render_mfd.py                     script that draws the wiring from Mapping.mfd
 docs/edi-fundamentals.md                XSD, EDIFACT ORDERS, invoice content, reading function chains
 .github/workflows/verify.yml            runs the tests and the output check on every push
